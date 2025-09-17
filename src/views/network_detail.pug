@@ -19,7 +19,7 @@ block network_title
     |  (#{network.nwid}):
   script.
     $(function() {
-      var nwurl = '/controller/network/#{network.nwid}';
+      var nwurl = '#{basePath}/controller/network/#{network.nwid}';
       var name = !{JSON.stringify(network.name)};
 
       function toggleNameEditor(show) {
@@ -51,7 +51,7 @@ block network_title
     });
 
 block net_content
-  - const nwurl = '/controller/network/' + network.nwid;
+  - const nwurl = basePath + '/controller/network/' + network.nwid;
 
   a.btn.btn-primary(style="margin: 5px" href=(nwurl + '/private') role='button')
     = network.private ? "Private" : "Public"
@@ -74,6 +74,18 @@ block net_content
         });
         $('.text').on('change', function() {
           $.post(url, {'id': this.name, 'name': this.value});
+        });
+        // Prevent form submit on Enter which would POST to the page URL
+        $('form').on('submit', function(e) {
+          e.preventDefault();
+          return false;
+        });
+        // If Enter is pressed inside the name input, prevent submit and trigger change
+        $('.text').on('keypress', function(e) {
+          if (e.which == 13) {
+            e.preventDefault();
+            $(this).blur();
+          }
         });
       });
     h3#members Members (#{members.length})
@@ -154,8 +166,8 @@ block net_content
   each value, key in network
     .row(style='margin: 5px 0;')
       .col-sm-2
-        a(href= network.nwid + '/' + key) #{key}:
+        a(href= nwurl + '/' + key) #{key}:
       .col-sm-10
         +json_value(value)
 
-  a.btn.btn-default(href='/controller/networks' name='networks' role='button' style='margin-top: 10px;') Networks
+  a.btn.btn-default(href=(basePath + '/controller/networks') name='networks' role='button' style='margin-top: 10px;') Networks

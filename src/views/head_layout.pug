@@ -19,10 +19,12 @@ html(lang='en')
     title= title
     meta(charset='utf-8')
     meta(name='viewport', content='width=device-width, initial-scale=1')
-    link(rel='stylesheet', href='/bscss/bootstrap.min.css')
-    link(rel='stylesheet', href='/stylesheets/style.css')
-    script(src='/jqjs/jquery.min.js')
-    script(src='/bsjs/bootstrap.min.js')
+    link(rel='stylesheet', href=(basePath + '/bscss/bootstrap.min.css'))
+    link(rel='stylesheet', href=(basePath + '/stylesheets/style.css'))
+    link(rel='icon', type='image/x-icon', href=(basePath + '/favicon.ico'))
+    link(rel='shortcut icon', type='image/x-icon', href=(basePath + '/favicon.ico'))
+    script(src=(basePath + '/jqjs/jquery.min.js'))
+    script(src=(basePath + '/bsjs/bootstrap.min.js'))
   body
     nav.navbar.navbar-inverse.navbar-fixed-top
       .container-fluid
@@ -32,7 +34,7 @@ html(lang='en')
             span.icon-bar
             span.icon-bar
           a.navbar-brand(href='https://key-networks.com' target='_blank')
-            img(src='/images/key-logo.svg' alt='Key Networks logo' height='25px' width='25px' style='display: inline')
+            img(src=(basePath + '/images/key-logo.svg') alt='Key Networks logo' height='25px' width='25px' style='display: inline')
             |  Key Networks
         .collapse.navbar-collapse(id='BarNav')
           ul.nav.navbar-nav
@@ -40,7 +42,7 @@ html(lang='en')
           ul.nav.navbar-nav.navbar-right
             li
               block nav_login
-                a(href='/logout')
+                a(href=(basePath + '/logout'))
                   span.glyphicon.glyphicon-log-out
                   |  Logout
     block body_content
