@@ -49,7 +49,12 @@ router.post('/login', async function(req, res) {
         req.session.user = user;
         req.session.success = 'Authenticated as ' + user.name;
         if (user.pass_set) {
-          res.redirect(req.query.redirect || '/controller');
+          // Prevent open redirect: only allow relative paths
+          let redirectUrl = req.query.redirect || '/controller';
+          if (redirectUrl.startsWith('//') || redirectUrl.includes('://')) {
+            redirectUrl = '/controller';
+          }
+          res.redirect(redirectUrl);
         } else {
           res.redirect('/users/' + user.name + '/password');
         }
